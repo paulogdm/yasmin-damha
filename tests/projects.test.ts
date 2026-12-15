@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { test } from 'node:test'
-import { categories, featured, projects } from '../src/projects.ts'
+import { categories, featured, projects } from '../src/lib/projects.ts'
 
 test('cada projeto tem slug único, categoria válida e descrição', () => {
   const slugs = projects.map((project) => project.slug)
@@ -13,11 +13,11 @@ test('cada projeto tem slug único, categoria válida e descrição', () => {
   }
 })
 
-test('todas as imagens e miniaturas existem em public/', () => {
+test('todas as imagens e miniaturas existem em static/', () => {
   const missing = projects
     .flatMap((project) => project.frames)
     .flatMap((frame) => [frame.src, frame.thumb])
-    .filter((path) => !existsSync('public' + path))
+    .filter((path) => !existsSync('static' + path))
   assert.deepEqual(missing, [])
 })
 
